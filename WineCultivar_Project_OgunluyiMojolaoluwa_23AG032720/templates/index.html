@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Origin Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="glass-container">
+    <div class="header">
+        <h2>🍷 Sommelier AI</h2>
+        <p>Determine the cultivar origin based on chemical profile.</p>
+    </div>
+
+    <form action="/predict" method="post">
+        
+        <div class="input-group">
+            <label>Alcohol Content (%)</label>
+            <input type="number" step="0.01" name="alcohol" required placeholder="e.g., 13.2">
+        </div>
+
+        <div class="input-group">
+            <label>Magnesium</label>
+            <input type="number" step="0.01" name="magnesium" required placeholder="e.g., 100.0">
+        </div>
+
+        <div class="input-group">
+            <label>Flavanoids</label>
+            <input type="number" step="0.01" name="flavanoids" required placeholder="e.g., 2.65">
+        </div>
+
+        <div class="input-group">
+            <label>Color Intensity</label>
+            <input type="number" step="0.01" name="color_intensity" required placeholder="e.g., 4.5">
+        </div>
+
+        <div class="input-group">
+            <label>Hue</label>
+            <input type="number" step="0.01" name="hue" required placeholder="e.g., 1.05">
+        </div>
+
+        <div class="input-group">
+            <label>Proline</label>
+            <input type="number" step="0.01" name="proline" required placeholder="e.g., 1000">
+        </div>
+
+        <button type="submit">Identify Cultivar</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
